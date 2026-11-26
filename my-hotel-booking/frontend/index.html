@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fc">
+    <meta name="description" content="Find your next unforgettable stay with My Hotel Booking.">
+    <title>My Hotel Booking — Find your somewhere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17243b;
+        --muted: #748097;
+        --blue: #2867e8;
+        --blue-dark: #1c52c3;
+        --line: #e7ebf2;
+        --surface: #fff;
+        --page: #f7f9fc;
+        --green: #15936e;
+        --shadow: 0 16px 45px rgba(27, 47, 83, .09);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--page);
+        font-family: "DM Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+      .topbar {
+        position: relative;
+        z-index: 3;
+        height: 82px;
+        display: flex;
+        align-items: center;
+        background: rgba(255,255,255,.96);
+        border-bottom: 1px solid rgba(231,235,242,.8);
+      }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 19px Manrope, sans-serif; letter-spacing: -.7px; }
+      .brand-mark {
+        width: 36px; height: 36px; display: grid; place-items: center;
+        color: white; background: var(--blue); border-radius: 12px;
+        box-shadow: 0 7px 15px rgba(40,103,232,.23);
+      }
+      .brand-mark svg { width: 20px; height: 20px; }
+      .nav-links { display: flex; align-items: center; gap: 34px; margin-left: auto; color: #647087; font-size: 14px; font-weight: 600; }
+      .nav-links a { transition: color .2s ease; }
+      .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+      .nav-action { display: flex; align-items: center; gap: 16px; }
+      .sign-in { font-size: 14px; font-weight: 700; }
+      .nav-cta, .button-primary {
+        display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+        min-height: 44px; padding: 0 20px; border: 0; border-radius: 11px;
+        color: white; background: var(--blue); font-weight: 700; font-size: 14px;
+        cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s;
+      }
+      .nav-cta:hover, .button-primary:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(40,103,232,.2); }
+
+      .hero {
+        min-height: 528px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: visible;
+        background: #19304a url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2200&q=90") center 48% / cover no-repeat;
+      }
+      .hero::before {
+        position: absolute; inset: 0; content: "";
+        background: linear-gradient(90deg, rgba(13,26,47,.76) 0%, rgba(13,26,47,.52) 46%, rgba(13,26,47,.12) 100%);
+      }
+      .hero-inner { position: relative; z-index: 1; width: min(1160px, calc(100% - 48px)); margin: -30px auto 0; color: white; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 17px; color: #dce8ff; font-size: 12px; font-weight: 700; letter-spacing: 1.65px; text-transform: uppercase; }
+      .eyebrow::before { width: 21px; height: 2px; content: ""; background: #7eacff; }
+      h1, h2, h3, p { margin-top: 0; }
+      .hero h1 { max-width: 620px; margin-bottom: 16px; font: 800 clamp(42px, 5.6vw, 68px)/1.08 Manrope, sans-serif; letter-spacing: -3.2px; }
+      .hero-copy { max-width: 490px; margin-bottom: 0; color: rgba(255,255,255,.82); font-size: 17px; line-height: 1.7; }
+      .search-wrap { position: relative; z-index: 2; margin-top: -57px; }
+      .search-box {
+        display: grid; grid-template-columns: minmax(210px, 1.45fr) 1fr 1fr .9fr auto;
+        align-items: stretch; gap: 0; padding: 13px;
+        background: white; border: 1px solid rgba(229,234,243,.85); border-radius: 17px; box-shadow: var(--shadow);
+      }
+      .search-field { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 18px; border-right: 1px solid var(--line); }
+      .field-icon { width: 21px; height: 21px; flex: 0 0 21px; color: var(--blue); }
+      .field-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+      .field-copy label { color: #58667d; font-size: 11px; font-weight: 700; letter-spacing: .3px; }
+      .field-copy input, .field-copy select { width: 100%; padding: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 14px; font-weight: 600; }
+      .field-copy input::placeholder { color: #a0a9b8; font-weight: 500; }
+      .field-copy select { appearance: none; cursor: pointer; }
+      .search-button { align-self: center; min-height: 53px; padding: 0 25px; margin-left: 12px; white-space: nowrap; }
+
+      .section { padding: 86px 0 82px; }
+      .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+      .section-kicker { margin-bottom: 9px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+      .section-heading h2 { margin-bottom: 8px; font: 800 clamp(26px,3vw,34px)/1.2 Manrope,sans-serif; letter-spacing: -1.2px; }
+      .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+      .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: 14px; font-weight: 700; white-space: nowrap; }
+      .text-link svg { width: 17px; height: 17px; transition: transform .2s; }
+      .text-link:hover svg { transform: translateX(4px); }
+      .hotel-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 21px; }
+      .hotel-card { overflow: hidden; min-width: 0; background: var(--surface); border: 1px solid #ebeff5; border-radius: 16px; transition: transform .25s ease, box-shadow .25s ease; }
+      .hotel-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(28,47,80,.11); }
+      .hotel-photo { position: relative; height: 192px; overflow: hidden; background: #e5eaf2; }
+      .hotel-photo img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s ease; }
+      .hotel-card:hover .hotel-photo img { transform: scale(1.05); }
+      .photo-tag { position: absolute; top: 13px; left: 13px; padding: 6px 9px; border-radius: 7px; color: #3c526f; background: rgba(255,255,255,.94); font-size: 10px; font-weight: 800; letter-spacing: .35px; text-transform: uppercase; }
+      .favorite { position: absolute; top: 11px; right: 12px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #5e6b7f; background: rgba(255,255,255,.93); cursor: pointer; transition: color .2s, transform .2s; }
+      .favorite:hover, .favorite.selected { color: #e65368; transform: scale(1.08); }
+      .favorite svg { width: 17px; height: 17px; }
+      .hotel-info { padding: 17px 17px 16px; }
+      .hotel-location { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; color: var(--muted); font-size: 11px; font-weight: 600; }
+      .hotel-location svg { width: 13px; height: 13px; color: #8d9ab0; }
+      .hotel-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+      .hotel-title-row h3 { margin-bottom: 7px; font: 700 16px/1.3 Manrope,sans-serif; letter-spacing: -.3px; }
+      .rating { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; padding-top: 1px; color: #34425a; font-size: 12px; font-weight: 700; }
+      .rating svg { width: 14px; height: 14px; color: #f3aa35; }
+      .review-count { color: #9aa4b4; font-size: 10px; font-weight: 500; }
+      .hotel-desc { min-height: 36px; margin-bottom: 15px; color: #7d8798; font-size: 12px; line-height: 1.5; }
+      .hotel-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 13px; border-top: 1px solid #edf0f5; }
+      .price { color: var(--ink); font: 800 19px Manrope,sans-serif; letter-spacing: -.5px; }
+      .price span { color: #8b95a5; font: 500 11px "DM Sans",sans-serif; letter-spacing: 0; }
+      .book-button { min-height: 35px; padding: 0 12px; border: 1px solid #dce7fc; border-radius: 8px; color: var(--blue); background: #f4f8ff; font-size: 11px; font-weight: 700; cursor: pointer; transition: background .2s,color .2s; }
+      .book-button:hover { color: white; background: var(--blue); border-color: var(--blue); }
+      .empty-state, .status-message { grid-column: 1/-1; padding: 30px; border-radius: 14px; color: var(--muted); background: white; text-align: center; }
+      .status-message.error { color: #a52e43; background: #fff2f3; }
+      .benefits { padding: 28px 0 76px; }
+      .benefit-panel { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 28px 31px; border: 1px solid #e8edf5; border-radius: 17px; background: #fff; }
+      .benefit { display: flex; align-items: flex-start; gap: 13px; }
+      .benefit-icon { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 12px; color: var(--blue); background: #eff5ff; }
+      .benefit-icon svg { width: 20px; height: 20px; }
+      .benefit h3 { margin: 2px 0 5px; font: 700 14px Manrope,sans-serif; }
+      .benefit p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+      .about { padding: 27px 0 83px; }
+      .about-card { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 38px 44px; overflow: hidden; border-radius: 20px; color: white; background: linear-gradient(110deg,#1d4fb8,#2867e8 66%,#4381f1); }
+      .about-card h2 { max-width: 570px; margin-bottom: 10px; font: 800 29px/1.2 Manrope,sans-serif; letter-spacing: -1px; }
+      .about-card p { max-width: 570px; margin-bottom: 0; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.6; }
+      .about-button { flex: 0 0 auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; color: #225ac8; background: white; font-size: 13px; font-weight: 700; cursor: pointer; }
+      footer { padding: 28px 0; border-top: 1px solid var(--line); background: #fff; }
+      .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+      .footer-inner .brand { font-size: 16px; }
+      .footer-inner .brand-mark { width: 31px; height: 31px; border-radius: 10px; }
+      .copyright { margin: 0; color: #8b95a5; font-size: 12px; }
+      .footer-links { display: flex; gap: 21px; color: #67748a; font-size: 12px; font-weight: 600; }
+
+      .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: none; place-items: center; padding: 20px; background: rgba(16,28,47,.58); }
+      .modal-backdrop.open { display: grid; }
+      .booking-modal { width: min(100%, 480px); max-height: calc(100vh - 40px); overflow-y: auto; padding: 27px; border-radius: 18px; background: white; box-shadow: 0 25px 70px rgba(9,24,49,.24); }
+      .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+      .modal-top h2 { margin-bottom: 5px; font: 800 23px Manrope,sans-serif; letter-spacing: -.7px; }
+      .modal-top p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+      .modal-close { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 9px; color: #647087; background: #f3f5f8; cursor: pointer; }
+      .modal-close svg { width: 18px; height: 18px; }
+      .booking-form { display: grid; gap: 14px; }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .form-field { display: grid; gap: 7px; }
+      .form-field label { color: #4b5870; font-size: 12px; font-weight: 700; }
+      .form-field input, .form-field select { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid #dfe5ee; border-radius: 9px; outline: 0; color: var(--ink); background: white; }
+      .form-field input:focus, .form-field select:focus { border-color: #7da6f5; box-shadow: 0 0 0 3px rgba(40,103,232,.1); }
+      .booking-submit { width: 100%; margin-top: 3px; }
+      .form-feedback { min-height: 18px; margin: 0; color: var(--green); font-size: 13px; font-weight: 600; }
+      .form-feedback.error { color: #ba344a; }
+      .noscript { padding: 16px; text-align: center; color: #8b2738; background: #fff2f3; }
+
+      @media (max-width: 980px) {
+        .hero { min-height: 490px; }
+        .hotel-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px; }
+        .hotel-photo { height: 220px; }
+        .search-box { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; }
+        .search-field { min-height: 68px; border-bottom: 1px solid var(--line); }
+        .search-field:nth-child(2) { border-right: 0; }
+        .search-field:nth-child(3), .search-field:nth-child(4) { border-bottom: 0; }
+        .search-button { width: calc(100% - 12px); margin: 9px 0 0 12px; }
+      }
+      @media (max-width: 680px) {
+        .shell { width: min(100% - 34px, 520px); }
+        .topbar { height: 68px; }
+        .nav { gap: 12px; }
+        .brand { font-size: 16px; gap: 8px; }
+        .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
+        .nav-links { display: none; }
+        .nav-action { gap: 11px; }
+        .sign-in { display: none; }
+        .nav-cta { min-height: 39px; padding: 0 13px; font-size: 12px; }
+        .hero { min-height: 460px; background-position: 58% center; }
+        .hero::before { background: linear-gradient(90deg,rgba(13,26,47,.76),rgba(13,26,47,.32)); }
+        .hero-inner { width: min(100% - 38px, 520px); margin: -34px auto 0; }
+        .hero h1 { max-width: 470px; font-size: clamp(42px,11vw,57px); letter-spacing: -2.4px; }
+        .hero-copy { max-width: 400px; font-size: 15px; }
+        .search-wrap { margin-top: -45px; }
+        .search-box { grid-template-columns: 1fr 1fr; padding: 10px; border-radius: 14px; }
+        .search-field { min-height: 62px; gap: 9px; padding: 7px 9px; }
+        .field-icon { width: 18px; height: 18px; flex-basis: 18px; }
+        .field-copy label { font-size: 10px; }
+        .field-copy input, .field-copy select { font-size: 12px; }
+        .search-button { grid-column: 1/-1; width: 100%; margin: 10px 0 0; }
+        .section { padding: 64px 0 57px; }
+        .section-heading { align-items: flex-start; margin-bottom: 21px; }
+        .section-heading h2 { font-size: 27px; }
+        .section-heading p { max-width: 290px; font-size: 13px; line-height: 1.5; }
+        .text-link { margin-top: 4px; font-size: 12px; }
+        .hotel-grid { gap: 13px; }
+        .hotel-photo { height: 145px; }
+        .hotel-info { padding: 13px 12px 12px; }
+        .hotel-title-row { display: block; }
+        .hotel-title-row h3 { margin-bottom: 4px; font-size: 14px; }
+        .rating { margin-bottom: 8px; font-size: 11px; }
+        .review-count { font-size: 9px; }
+        .hotel-desc { min-height: 51px; margin-bottom: 9px; font-size: 11px; }
+        .hotel-bottom { align-items: flex-end; padding-top: 10px; }
+        .price { font-size: 17px; }
+        .price span { display: block; margin-top: 1px; }
+        .book-button { min-height: 32px; padding: 0 8px; font-size: 10px; }
+        .benefits { padding: 16px 0 54px; }
+        .benefit-panel { grid-template-columns: 1fr; gap: 20px; padding: 22px; }
+        .about { padding: 0 0 58px; }
+        .about-card { align-items: flex-start; flex-direction: column; padding: 29px 25px; gap: 19px; }
+        .about-card h2 { font-size: 25px; }
+        .footer-inner { flex-wrap: wrap; }
+        .copyright { order: 3; width: 100%; }
+        .footer-links { gap: 13px; font-size: 11px; }
+      }
+      @media (max-width: 390px) {
+        .shell { width: calc(100% - 26px); }
+        .hotel-grid { grid-template-columns: 1fr; gap: 15px; }
+        .hotel-photo { height: 205px; }
+        .hotel-title-row { display: flex; }
+        .hotel-title-row h3 { margin-bottom: 7px; font-size: 16px; }
+        .rating { margin-bottom: 0; }
+        .hotel-desc { min-height: auto; }
+        .section-heading { display: block; }
+        .text-link { margin-top: 13px; }
+        .search-field { padding-right: 5px; padding-left: 5px; }
+        .field-copy input, .field-copy select { font-size: 11px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="My Hotel Booking home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V8l9-5 9 5v12M3 12h18M8 20v-4h8v4M8 9h.01M16 9h.01"/></svg>
+          </span>
+          <span>my hotel booking</span>
+        </a>
+        <div class="nav-links">
+          <a class="active" href="#home">Home</a>
+          <a href="#hotels">Hotels</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-action">
+          <a class="sign-in" href="#hotels">Sign in</a>
+          <a class="nav-cta" href="#hotels">Explore stays <span aria-hidden="true">→</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-inner">
+          <div class="eyebrow">A better kind of getaway</div>
+          <h1>Find your<br>somewhere.</h1>
+          <p class="hero-copy">Thoughtful stays, unforgettable places. Discover the little details that make a trip feel like yours.</p>
+        </div>
+      </section>
+
+      <div class="search-wrap shell">
+        <form class="search-box" id="search-form" role="search">
+          <div class="search-field">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div class="field-copy">
+              <label for="destination">Destination</label>
+              <input id="destination" name="destination" type="search" placeholder="Where are you going?" autocomplete="off">
+            </div>
+          </div>
+          <div class="search-field">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            <div class="field-copy">
+              <label for="check-in">Check-in</label>
+              <input id="check-in" name="checkIn" type="date" required>
+            </div>
+          </div>
+          <div class="search-field">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            <div class="field-copy">
+              <label for="check-out">Check-out</label>
+              <input id="check-out" name="checkOut" type="date" required>
+            </div>
+          </div>
+          <div class="search-field">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14h.5a4 4 0 0 1 4 4v2"/></svg>
+            <div class="field-copy">
+              <label for="guests">Guests</label>
+              <select id="guests" name="guests">
+                <option value="1">1 guest</option><option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option><option value="4">4 guests</option>
+                <option value="5">5 guests</option><option value="6">6 guests</option>
+                <option value="7">7 guests</option><option value="8">8 guests</option>
+                <option value="9">9 guests</option><option value="10">10 guests</option>
+              </select>
+            </div>
+          </div>
+          <button class="button-primary search-button" type="submit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            Search stays
+          </button>
+        </form>
+      </div>
+
+      <section class="section shell" id="hotels">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Handpicked for you</div>
+            <h2>Stays worth the trip</h2>
+            <p>Places with a little something extra, wherever you’re headed.</p>
+          </div>
+          <a class="text-link" href="#hotels">Explore all stays
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="hotel-grid" id="hotel-grid" aria-live="polite">
+          <div class="status-message">Finding your next favorite stay…</div>
+        </div>
+      </section>
+
+      <section class="benefits shell" aria-label="Why book with us">
+        <div class="benefit-panel">
+          <div class="benefit">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span>
+            <div><h3>Places with personality</h3><p>Every stay is picked for its character, comfort, and sense of place.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><h3>Book with confidence</h3><p>Clear details and dependable support make planning feel easy.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/></svg></span>
+            <div><h3>More joy in the journey</h3><p>Find thoughtful stays that turn a good trip into a great story.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about shell" id="about">
+        <div class="about-card">
+          <div>
+            <div class="eyebrow">Travel, your way</div>
+            <h2>The right stay changes everything.</h2>
+            <p>From slow mornings by the sea to nights in a new city, find a place that feels like part of the adventure.</p>
+          </div>
+          <a href="#hotels" class="about-button">Find your next stay <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="footer-inner shell">
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V8l9-5 9 5v12M3 12h18M8 20v-4h8v4M8 9h.01M16 9h.01"/></svg></span>
+          <span>my hotel booking</span>
+        </a>
+        <p class="copyright">© <span id="year"></span> My Hotel Booking. Find your somewhere.</p>
+        <div class="footer-links"><a href="#about">About us</a><a href="mailto:hello@myhotelbooking.example">Get in touch</a></div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="booking-modal" aria-hidden="true">
+      <section class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-top">
+          <div><h2 id="modal-title">Make it a getaway</h2><p id="modal-hotel">Choose your dates and guest details.</p></div>
+          <button class="modal-close" id="modal-close" type="button" aria-label="Close booking form">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <form class="booking-form" id="booking-form">
+          <input type="hidden" name="hotelId" id="booking-hotel-id">
+          <div class="form-field"><label for="guest-name">Your name</label><input id="guest-name" name="guestName" type="text" minlength="2" maxlength="100" autocomplete="name" required></div>
+          <div class="form-field"><label for="guest-email">Email address</label><input id="guest-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+          <div class="form-row">
+            <div class="form-field"><label for="booking-check-in">Check-in</label><input id="booking-check-in" name="checkIn" type="date" required></div>
+            <div class="form-field"><label for="booking-check-out">Check-out</label><input id="booking-check-out" name="checkOut" type="date" required></div>
+          </div>
+          <div class="form-field"><label for="booking-guests">Guests</label>
+            <select id="booking-guests" name="guests"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option></select>
+          </div>
+          <p class="form-feedback" id="booking-feedback" aria-live="polite"></p>
+          <button class="button-primary booking-submit" type="submit">Confirm booking</button>
+        </form>
+      </section>
+    </div>
+    <noscript><div class="noscript">Please enable JavaScript to search and book stays.</div></noscript>
+
+    <script>
+      (() => {
+        const apiBase = `${window.location.protocol}//${window.location.hostname}:5000/api`;
+        const hotelGrid = document.getElementById("hotel-grid");
+        const searchForm = document.getElementById("search-form");
+        const searchCheckIn = document.getElementById("check-in");
+        const searchCheckOut = document.getElementById("check-out");
+        const modal = document.getElementById("booking-modal");
+        const bookingForm = document.getElementById("booking-form");
+        const feedback = document.getElementById("booking-feedback");
+        const today = new Date();
+        const toDateInput = (date) => {
+          const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+          return local.toISOString().slice(0, 10);
+        };
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const dayAfter = new Date(today);
+        dayAfter.setDate(dayAfter.getDate() + 2);
+        searchCheckIn.min = toDateInput(today);
+        searchCheckOut.min = toDateInput(tomorrow);
+        searchCheckIn.value = toDateInput(tomorrow);
+        searchCheckOut.value = toDateInput(dayAfter);
+        document.getElementById("year").textContent = String(today.getFullYear());
+
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        })[char]);
+        const icon = (name) => {
+          if (name === "pin") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+          if (name === "star") return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1L12 2Z"/></svg>';
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>';
+        };
+        const showMessage = (message, isError) => {
+          hotelGrid.innerHTML = `<div class="status-message${isError ? " error" : ""}">${escapeHtml(message)}</div>`;
+        };
+        const renderHotels = (hotels) => {
+          if (!hotels.length) {
+            showMessage("No stays found for that destination. Try another place.", false);
+            return;
+          }
+          hotelGrid.innerHTML = hotels.map((hotel, index) => `
+            <article class="hotel-card">
+              <div class="hotel-photo">
+                <img src="${escapeHtml(hotel.image)}" alt="${escapeHtml(hotel.name)} in ${escapeHtml(hotel.location)}" ${index > 1 ? 'loading="lazy"' : ""}>
+                <span class="photo-tag">${index === 0 ? "Guest favorite" : "Lovely stay"}</span>
+                <button class="favorite" type="button" aria-label="Save ${escapeHtml(hotel.name)}" aria-pressed="false">${icon("heart")}</button>
+              </div>
+              <div class="hotel-info">
+                <div class="hotel-location">${icon("pin")}${escapeHtml(hotel.location)}</div>
+                <div class="hotel-title-row">
+                  <h3>${escapeHtml(hotel.name)}</h3>
+                  <span class="rating">${icon("star")}${Number(hotel.rating).toFixed(1)} <span class="review-count">(${escapeHtml(hotel.reviews)})</span></span>
+                </div>
+                <p class="hotel-desc">${escapeHtml(hotel.description)}</p>
+                <div class="hotel-bottom">
+                  <div class="price">$${Number(hotel.price).toLocaleString()}<span> / night</span></div>
+                  <button class="book-button" type="button" data-book="${escapeHtml(hotel.id)}">Book now <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </article>
+          `).join("");
+          hotelGrid.querySelectorAll(".favorite").forEach((button) => {
+            button.addEventListener("click", () => {
+              const selected = button.classList.toggle("selected");
+              button.setAttribute("aria-pressed", String(selected));
+            });
+          });
+          hotelGrid.querySelectorAll("[data-book]").forEach((button) => {
+            button.addEventListener("click", () => openBooking(hotels.find((hotel) => hotel.id === button.dataset.book)));
+          });
+        };
+        let currentHotels = [];
+        const loadHotels = async (destination) => {
+          showMessage("Finding your next favorite stay…", false);
+          try {
+            const query = destination ? `?destination=${encodeURIComponent(destination)}` : "";
+            const response = await fetch(`${apiBase}/hotels${query}`);
+            if (!response.ok) throw new Error("Hotel search is temporarily unavailable.");
+            currentHotels = await response.json();
+            renderHotels(currentHotels);
+          } catch (error) {
+            showMessage(error.message || "Could not connect to the booking service. Please try again.", true);
+          }
+        };
+
+        searchCheckIn.addEventListener("change", () => {
+          const nextDay = new Date(`${searchCheckIn.value}T00:00:00`);
+          nextDay.setDate(nextDay.getDate() + 1);
+          const minCheckout = toDateInput(nextDay);
+          searchCheckOut.min = minCheckout;
+          if (!searchCheckOut.value || searchCheckOut.value < minCheckout) searchCheckOut.value = minCheckout;
+        });
+        searchForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!searchForm.reportValidity()) return;
+          if (searchCheckOut.value <= searchCheckIn.value) {
+            searchCheckOut.setCustomValidity("Check-out must be after check-in.");
+            searchCheckOut.reportValidity();
+            searchCheckOut.setCustomValidity("");
+            return;
+          }
+          loadHotels(document.getElementById("destination").value.trim());
+        });
+
+        function openBooking(hotel) {
+          if (!hotel) return;
+          document.getElementById("booking-hotel-id").value = hotel.id;
+          document.getElementById("modal-hotel").textContent = `${hotel.name} · ${hotel.location}`;
+          document.getElementById("booking-check-in").value = searchCheckIn.value;
+          document.getElementById("booking-check-in").min = toDateInput(today);
+          document.getElementById("booking-check-out").value = searchCheckOut.value;
+          document.getElementById("booking-check-out").min = searchCheckIn.value;
+          document.getElementById("booking-guests").value = document.getElementById("guests").value;
+          feedback.textContent = "";
+          feedback.classList.remove("error");
+          modal.classList.add("open");
+          modal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          document.getElementById("guest-name").focus();
+        }
+        const closeModal = () => {
+          modal.classList.remove("open");
+          modal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        };
+        document.getElementById("modal-close").addEventListener("click", closeModal);
+        modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+        document.getElementById("booking-check-in").addEventListener("change", (event) => {
+          const checkout = document.getElementById("booking-check-out");
+          const nextDay = new Date(`${event.target.value}T00:00:00`);
+          nextDay.setDate(nextDay.getDate() + 1);
+          const minCheckout = toDateInput(nextDay);
+          checkout.min = minCheckout;
+          if (!checkout.value || checkout.value < minCheckout) checkout.value = minCheckout;
+        });
+        bookingForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!bookingForm.reportValidity()) return;
+          const data = Object.fromEntries(new FormData(bookingForm).entries());
+          data.guests = Number(data.guests);
+          feedback.textContent = "Confirming your stay…";
+          feedback.classList.remove("error");
+          const submit = bookingForm.querySelector('button[type="submit"]');
+          submit.disabled = true;
+          try {
+            const response = await fetch(`${apiBase}/bookings`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || "We couldn't complete your booking.");
+            feedback.textContent = `You're booked! Confirmation: ${result.id.slice(0, 8).toUpperCase()}`;
+            bookingForm.reset();
+            window.setTimeout(closeModal, 2200);
+          } catch (error) {
+            feedback.textContent = error.message || "Booking service unavailable. Please try again.";
+            feedback.classList.add("error");
+          } finally {
+            submit.disabled = false;
+          }
+        });
+
+        loadHotels("");
+      })();
+    </script>
+  </body>
+</html>
